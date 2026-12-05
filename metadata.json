@@ -1,0 +1,8 @@
+{
+  "name": "Cosmoslio — The Portfolio | Bùi Phương Anh",
+  "description": "Portfolio học tập môn Nhập môn Công nghệ số & Ứng dụng Trí tuệ nhân tạo — Bùi Phương Anh (26040002), lớp VNU1001 QHF 5, Trường Đại học Ngoại ngữ, ĐHQGHN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

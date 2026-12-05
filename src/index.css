@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Harmoni";
+  src: url("/assets/cosmoslio/harmoni.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Harmoni", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px));
+  font-size: 14px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #060818;
+  color: #f1f5f9;
+  overflow-x: clip;
+}
+
+/* Custom triangular spaceship cursor on desktop fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  body.ship-cursor-enabled,
+  body.ship-cursor-enabled * {
+    cursor: none !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lightweight translucent cosmic surface without expensive full-frame backdrop-blur lag */
+.glass-card {
+  background: linear-gradient(155deg, rgba(16, 22, 56, 0.88) 0%, rgba(10, 14, 38, 0.9) 100%);
+  border: 1px solid rgba(165, 180, 252, 0.16);
+  box-shadow: 0 12px 36px rgba(2, 4, 16, 0.45);
+}
+
+.grad-title {
+  display: block;
+  background: linear-gradient(90deg, #a78bfa 0%, #ddd6fe 48%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Sparkling Shimmer for Intro COSMOSLIO Title */
+@keyframes cosmosShimmer {
+  0% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.35));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 18px rgba(167, 243, 208, 0.55));
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.35));
+  }
+}
+
+.cosmos-sparkle-text {
+  background: linear-gradient(
+    110deg,
+    #c4b5fd 0%,
+    #e0f2fe 22%,
+    #ffffff 36%,
+    #7dd3fc 50%,
+    #f5d0fe 68%,
+    #ffffff 82%,
+    #a5b4fc 100%
+  );
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: cosmosShimmer 4.2s ease-in-out infinite;
+}
+
+@keyframes sparkleStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.65) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(45deg);
+  }
+}
+
+.sparkle-star {
+  animation: sparkleStarTwinkle 2.4s ease-in-out infinite;
+}
+
+/* Spaceship flyby across screen on journey start */
+@keyframes shipFlyby {
+  0% {
+    opacity: 0;
+    transform: translate3d(-25vw, 22vh, 0) scale(0.65) rotate(-14deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(42vw, -8vh, 0) scale(1.2) rotate(-14deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(125vw, -36vh, 0) scale(1.65) rotate(-14deg);
+  }
+}
+
+.animate-ship-flyby {
+  animation: shipFlyby 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Smooth page enter */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Solar System Stage & Planets */
+.solar-stage {
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(99, 102, 241, 0.2), transparent 62%),
+    radial-gradient(ellipse at 75% 75%, rgba(217, 70, 239, 0.1), transparent 55%),
+    rgba(6, 8, 24, 0.65);
+  touch-action: pan-y;
+}
+
+.solar-sys {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px dashed rgba(165, 180, 252, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sun {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  margin: -45px 0 0 -45px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, #ffffff, #ffe3d0 35%, #f9a8d4 70%, #a78bfa);
+  box-shadow:
+    0 0 36px 10px rgba(240, 171, 252, 0.48),
+    0 0 96px 28px rgba(129, 140, 248, 0.28);
+}
+
+.pl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: pointer;
+  outline: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.pl-s {
+  position: absolute;
+  border-radius: 50%;
+  background-repeat: repeat-x;
+  animation: plspin 60s linear infinite;
+  box-shadow: 0 0 16px var(--c);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pl:hover .pl-s,
+.pl:focus-visible .pl-s {
+  transform: scale(1.1);
+}
+
+.pl.sel .pl-s {
+  box-shadow: 0 0 28px 8px var(--c);
+}
+
+@keyframes plspin {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: calc(var(--S) * -2);
+  }
+}
+
+.pl-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 26% 50%,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0) 36%,
+    rgba(4, 6, 30, 0.52) 72%,
+    rgba(2, 3, 18, 0.93)
+  );
+}
+
+.pl-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.pl-ring i {
+  position: absolute;
+  border: 3px solid rgba(255, 214, 240, 0.58);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(240, 171, 252, 0.35);
+}
+
+.pl-lab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e0e7ff;
+  text-shadow: 0 1px 5px #000, 0 0 2px #000;
+  pointer-events: none;
+}
+
+/* Footer Ticker */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-flex;
+  animation: tick 45s linear infinite;
+}
+
+.ticker-track > span {
+  display: inline-block;
+  min-width: 100vw;
+  padding-right: 5rem;
+}
+
+@keyframes tick {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(6, 8, 24, 0.65);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(129, 140, 248, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-in,
+  .pl-s,
+  .ticker-track,
+  .cosmos-sparkle-text,
+  .sparkle-star,
+  .animate-ship-flyby {
+    animation: none !important;
+  }
+  .pl-s {
+    transition: none !important;
+  }
+}
